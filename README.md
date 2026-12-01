@@ -86,7 +86,7 @@ sequenceDiagram
 | Framework | Laravel 12 |
 | Interactivity | Livewire 3 |
 | Styling | Tailwind CSS 3, `@tailwindcss/forms`, `@tailwindcss/typography` |
-| Build | Vite 5, `laravel-vite-plugin` |
+| Build | Vite 8, `laravel-vite-plugin` 3 |
 | Payments | Razorpay PHP SDK |
 | Auth (social) | Laravel Socialite (+ Facebook / Microsoft providers) |
 | Database | PostgreSQL (Neon-friendly) |
@@ -115,14 +115,14 @@ composer.json / package.json
 
 ## Quick start
 
-**Prerequisites:** PHP 8.2+, Composer, Node 18+, a PostgreSQL database (local or Neon).
+**Prerequisites:** PHP 8.2+, Composer, Node 22.12+ (CI uses Node 22), a PostgreSQL database (local or Neon).
 
 ```bash
 git clone https://github.com/chirag127/janaushadhi-ecommerce-laravel.git
 cd janaushadhi-ecommerce-laravel
 
 composer install
-npm install
+npm ci
 
 cp .env.example .env
 php artisan key:generate
@@ -178,7 +178,14 @@ _Screenshots to be added. Run the app locally (`composer dev`) to preview the st
 ```bash
 composer test          # php artisan test --parallel (PHPUnit 11)
 ./vendor/bin/pint       # code style
+npm ci
+npm run build          # production CSS + JavaScript; also checked in CI
 ```
+
+Tailwind stays on v3 to preserve the existing PostCSS configuration, directives,
+and theme. A v4 upgrade requires a separate CSS migration. The scoped
+`postcss-selector-parser` override fixes GHSA-rj75-hqrm-r3gf in the typography
+plugin's dependency; remove it when the plugin adopts a patched version.
 
 ## Part of the oriz family
 
